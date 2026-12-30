@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ورقة العمل (1) - اختبار إلكتروني</title>
+  <style>
+    :root {
+      --primary: #134e4a;
+      --primary-dark: #042f2e;
+      --accent: #b45309;
+      --gold: #d97706;
+      --bg: #eef3f1;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #52606d;
+      --border: #cbd5e1;
+      --danger: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(180, 83, 9, 0.08), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(19, 78, 74, 0.10), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* إطار زخرفي خارجي مستوحى من علوم الأرض والطاقة والزليج الهندسي */
+    .outer-frame {
+      max-width: 960px;
+      margin: 22px auto;
+      padding: 12px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(19, 78, 74, 0.14), rgba(180, 83, 9, 0.14));
+      box-shadow: 0 18px 40px rgba(4, 47, 46, 0.12);
+    }
+
+    .container {
+      background: #f8faf9;
+      border-radius: 18px;
+      padding: 20px 22px 42px;
+      border: 2px solid rgba(180, 83, 9, 0.35);
+      position: relative;
+    }
+
+    /* ترويسة مزخرفة حسب نوع وموضوع الاختبار */
+    .header {
+      position: relative;
+      background: linear-gradient(135deg, #042f2e 0%, #134e4a 58%, #7c2d12 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px 28px 28px;
+      overflow: hidden;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 12px 26px rgba(4, 47, 46, 0.22);
+      margin-bottom: 20px;
+    }
+
+    .header-ornament {
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .header-top {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .topic-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.95rem;
+      letter-spacing: 0.2px;
+    }
+
+    .header-sub {
+      color: #e2e8f0;
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    .teacher-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .meta {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 0.92rem;
+    }
+
+    .meta-pill {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-ornament-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1.06rem;
+    }
+
+    .section-ornament-bar::before {
+      content: "❖";
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .extra-grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      outline: none;
+      background: #fff;
+    }
+
+    input:focus, select:focus { border-color: var(--primary); }
+    input.invalid, select.invalid { border-color: var(--danger); background: #fff5f5; }
+
+    .field-hint { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+    .field-error { font-size: 0.9rem; color: var(--danger); font-weight: 700; margin-top: 6px; display: none; }
+    .field-error.show { display: block; }
+
+    .student-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .timer-box {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      text-align: center;
+      min-width: 135px;
+      font-weight: 700;
+      border: 1.5px solid rgba(251, 191, 36, 0.5);
+    }
+
+    .timer-box.warning {
+      background: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .progress-wrap { margin-top: 14px; }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    .diagram-box { text-align: center; }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fafafa;
+    }
+
+    .exam-lock {
+      opacity: 0.65;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* زخارف بطاقات الأسئلة حسب نوعية السؤال */
+    .question-card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px 24px 20px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    .question-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 7px;
+      background: var(--primary);
+    }
+
+    .question-card.q-identify::before { background: linear-gradient(180deg, #0f766e, #115e59); }
+    .question-card.q-function::before { background: linear-gradient(180deg, #c2410c, #9a3412); }
+    .question-card.q-analysis::before { background: linear-gradient(180deg, #0369a1, #075985); }
+    .question-card.q-predict::before  { background: linear-gradient(180deg, #b45309, #92400e); }
+    .question-card.q-process::before  { background: linear-gradient(180deg, #4338ca, #3730a3); }
+
+    .q-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+
+    .q-identify .q-badge { color: #0f766e; background: #f0fdfa; }
+    .q-function .q-badge { color: #c2410c; background: #fff7ed; }
+    .q-analysis .q-badge { color: #0369a1; background: #f0f9ff; }
+    .q-predict .q-badge  { color: #b45309; background: #fffbeb; }
+    .q-process .q-badge  { color: #4338ca; background: #eef2ff; }
+
+    .question-title {
+      font-weight: 800;
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      color: var(--primary-dark);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-weight: 500;
+      margin: 0;
+      background: #fcfdfd;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .option-label input {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    button {
+      border: none;
+      border-radius: 11px;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #475569; color: #fff; }
+
+    .result-card {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .result-card.show { display: block; }
+    .score-big { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
+    .status-note { font-size: 0.92rem; color: var(--muted); margin-top: 8px; }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(180, 83, 9, 0.4);
+    }
+  
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .exam-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.05);
+    }
+    .student-summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .info-chip {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="outer-frame">
+    <div class="container">
+      <header class="header">
+        <!-- زخرفة هندسية خفيفة في الترويسة -->
+        <svg class="header-ornament" viewBox="0 0 900 220" preserveAspectRatio="none">
+          <pattern id="geoPattern" width="44" height="44" patternUnits="userSpaceOnUse">
+            <polygon points="22,2 42,22 22,42 2,22" fill="none" stroke="#fbbf24" stroke-width="1.4" />
+            <circle cx="22" cy="22" r="5" fill="none" stroke="#ffffff" stroke-width="1" />
+          </pattern>
+          <rect width="900" height="220" fill="url(#geoPattern)" />
+        </svg>
+
+        <div class="header-top">
+          <div>
+            <div class="topic-tag">⚡ علوم الأرض والبيئة — محطات الطاقة الحرارية</div>
+            <h1>ورقة العمل (1)</h1>
+            <div class="header-sub">الوحدة الأولى: الوقود الأحفوري والبيئة — الدرس الأول: الوقود الأحفوري وغازات الدفيئة</div>
+          </div>
+          <div class="teacher-badge">
+            <strong>الأستاذ محمد الشريدة</strong><br />
+            0785876682
+          </div>
+        </div>
+        <div class="meta">
+          <span class="meta-pill">اختبار من متعدد (7 أسئلة)</span>
+          <span class="meta-pill">المدة: 07:00 دقائق</span>
+          <span class="meta-pill">خلط عشوائي للأسئلة والخيارات</span>
+          <span class="meta-pill">تحقق بالاسم الرباعي وكلمة المرور</span>
+        </div>
+      </header>
+
+      <!-- شاشة 1: بيانات الطالب وكلمة المرور -->
+      <section id="authScreen" class="card screen active">
+        <div class="section-ornament-bar">المرحلة الأولى: بيانات الطالب / الطالبة وكلمة المرور</div>
+        <div class="student-grid">
+          <div>
+            <label for="name1">الاسم الأول</label>
+            <input type="text" id="name1" placeholder="مثال: أحمد" required />
+          </div>
+          <div>
+            <label for="name2">اسم الأب</label>
+            <input type="text" id="name2" placeholder="مثال: محمود" required />
+          </div>
+          <div>
+            <label for="name3">اسم الجد</label>
+            <input type="text" id="name3" placeholder="مثال: خالد" required />
+          </div>
+          <div>
+            <label for="name4">اسم العائلة</label>
+            <input type="text" id="name4" placeholder="مثال: الشريدة" required />
+          </div>
+        </div>
+
+        <div class="extra-grid">
+          <div>
+            <label for="governorate">المحافظة التابع لها الطالب</label>
+            <select id="governorate">
+              <option value="إربد" selected>إربد</option>
+              <option value="عمان">عمان</option>
+              <option value="الزرقاء">الزرقاء</option>
+              <option value="المفرق">المفرق</option>
+              <option value="جرش">جرش</option>
+              <option value="عجلون">عجلون</option>
+              <option value="البلقاء">البلقاء</option>
+              <option value="مأدبا">مأدبا</option>
+              <option value="الكرك">الكرك</option>
+              <option value="الطفيلة">الطفيلة</option>
+              <option value="معان">معان</option>
+              <option value="العقبة">العقبة</option>
+            </select>
+          </div>
+          <div>
+            <label for="examPassword">كلمة مرور الاختبار</label>
+            <input type="password" id="examPassword" placeholder="أدخل كلمة المرور لبدء الاختبار" required />
+          </div>
+        </div>
+
+        <div class="field-hint" id="fullNamePreview">الاسم الرباعي الكامل: —</div>
+        <div class="field-error" id="authError"></div>
+
+        <div class="student-bar">
+          <div class="field-hint" style="margin:0;">مدة الاختبار: 07:00 دقائق — يبدأ العدّ فور الانتقال إلى الأسئلة.</div>
+          <button type="button" class="btn-primary" id="startBtn">بدء الاختبار</button>
+        </div>
+      </section>
+
+      <!-- شاشة 2: الأسئلة والمخطط والمؤقت (منفصلة تماماً) -->
+      <div id="examScreen" class="screen">
+        <div class="exam-topbar">
+          <div class="student-summary-pills">
+            <span class="info-chip" id="displayStudentName">الطالب: —</span>
+            <span class="info-chip" id="displayGovernorate">المحافظة: —</span>
+          </div>
+          <div class="timer-box" id="timerBox">
+            <div style="font-size: 0.78rem; opacity: 0.85;">الوقت المتبقي</div>
+            <div id="timerDisplay" style="font-size: 1.45rem;">07:00</div>
+          </div>
+        </div>
+
+        <section class="card" style="padding:14px 20px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:6px;">
+            <span>التقدم في الإجابة</span>
+            <span id="progressText">0 / 7</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </section>
+
+        <section class="card diagram-box">
+          <div class="section-ornament-bar" style="justify-content:center;">
+            يُوضّح الشكل الآتي محطّة طاقة حرارية، مُوضّحًا عليها الرموز (أ، ب، ج) التي تُمثّل بعض أجزاء هذه المحطّة
+          </div>
+          <svg viewBox="0 0 820 300" role="img" aria-label="مخطط محطة الطاقة الحرارية">
+            <rect x="0" y="0" width="820" height="300" fill="#f8fafc" />
+            <rect x="0" y="235" width="820" height="65" fill="#cbd5e1" />
+            <polygon points="35,235 80,175 135,235" fill="#334155" />
+            <polygon points="110,235 155,188 205,235" fill="#1e293b" />
+            <text x="120" y="160" font-size="22" font-weight="bold" fill="#0f4c5c" text-anchor="middle">أ</text>
+            <line x1="165" y1="205" x2="310" y2="155" stroke="#475569" stroke-width="8" />
+            <polygon points="275,235 292,55 322,55 335,235" fill="#64748b" />
+            <text x="307" y="42" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">مدخنة</text>
+            <rect x="355" y="110" width="115" height="125" rx="8" fill="#ea580c" fill-opacity="0.18" stroke="#c2410c" stroke-width="3" />
+            <text x="412" y="96" font-size="22" font-weight="bold" fill="#c2410c" text-anchor="middle">ب (فرن التسخين)</text>
+            <text x="412" y="175" font-size="15" fill="#7c2d12" text-anchor="middle">ماء ← بخار</text>
+            <path d="M 470 135 L 555 135 L 555 160" fill="none" stroke="#0284c7" stroke-width="10" />
+            <text x="515" y="122" font-size="14" font-weight="bold" fill="#0369a1" text-anchor="middle">بخار</text>
+            <polygon points="540,155 620,130 620,205 540,180" fill="#0f766e" fill-opacity="0.22" stroke="#0f766e" stroke-width="3" />
+            <text x="580" y="115" font-size="22" font-weight="bold" fill="#0f766e" text-anchor="middle">ج (توربين)</text>
+            <rect x="640" y="142" width="75" height="56" rx="6" fill="#0f4c5c" />
+            <text x="677" y="175" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">مُولّد</text>
+            <line x1="715" y1="170" x2="795" y2="170" stroke="#d97706" stroke-width="4" />
+            <text x="758" y="145" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">خطوط نقل</text>
+            <rect x="495" y="215" width="135" height="34" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+            <text x="562" y="237" font-size="14" font-weight="bold" fill="#0c4a6e" text-anchor="middle">مُكثّف وتبريد</text>
+          </svg>
+        </section>
+
+        <form id="quizForm"></form>
+
+        <div class="actions">
+          <button type="button" class="btn-primary" id="submitBtn">تسليم الاختبار</button>
+          <button type="button" class="btn-secondary" id="resetBtn">إعادة المحاولة</button>
+        </div>
+      </div>
+
+      <section class="result-card" id="resultCard">
+        <div style="font-weight:700; color:var(--muted);">نتيجة ورقة العمل (1)</div>
+        <div class="score-big" id="scoreDisplay">0 / 7</div>
+        <div id="summaryText"></div>
+        <div class="status-note" id="syncStatus"></div>
+      </section>
+
+      <footer class="footer">
+        ورقة العمل (1) — إعداد الأستاذ محمد الشريدة (0785876682)
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const EXAM_PASSWORD = "بسم الله";
+
+    const GFORM_CONFIG = {
+      enabled: true,
+      formResponseUrl:
+        "https://docs.google.com/forms/d/e/1FAIpQLSdFUBJJU29UBIwhNpMymPoZ8yqrbMv2f_Aryz_1p6bynUwYkg/formResponse",
+      fields: {
+        studentName: "entry.1759806670",
+        governorate: "entry.1909294698",
+        score: "entry.1822737768",
+        timeSpent: "entry.191021062"
+      }
+    };
+
+    const TIMER_CONFIG = {
+      durationSeconds: 7 * 60,
+      warnAtSeconds: 60
+    };
+
+    const BASE_QUESTIONS = [
+      {
+        id: "q1",
+        typeClass: "q-identify",
+        badge: "◆ تحديد ومصطلح",
+        text: "أُحدّد: ماذا يُمثّل الجزء (أ) في الشكل؟",
+        options: [
+          { text: "الفحم الحجري", correct: true },
+          { text: "النفط الخام", correct: false },
+          { text: "الغاز الطبيعي", correct: false },
+          { text: "الماء البارد", correct: false }
+        ]
+      },
+      {
+        id: "q2",
+        typeClass: "q-function",
+        badge: "🔥 وظيفة جزء",
+        text: "أُوضّح وظيفة الجزء (ب).",
+        options: [
+          { text: "حرق الفحم لتسخين الماء وتحويله إلى بخار", correct: true },
+          { text: "تحويل الطاقة الحركية إلى كهربائية", correct: false },
+          { text: "تبريد البخار وإعادته إلى ماء", correct: false },
+          { text: "رفع الجهد الكهربائي للنقل", correct: false }
+        ]
+      },
+      {
+        id: "q3",
+        typeClass: "q-analysis",
+        badge: "⚙ ربط ومبدأ عمل",
+        text: "أربط بين تصميم الجزء (ج) ومبدأ عمله.",
+        options: [
+          { text: "شفرات انسيابية تدور بفعل تدفق وضغط البخار", correct: true },
+          { text: "ملفات مغناطيسية ثابتة تولّد مجالاً حرارياً", correct: false },
+          { text: "أنابيب تبريد تمنع تمدد الغازات", correct: false },
+          { text: "محولات كهربائية تخفض التيار", correct: false }
+        ]
+      },
+      {
+        id: "q4",
+        typeClass: "q-analysis",
+        badge: "⚙ استنتاج علمي",
+        text: "أستنتج رمز الجزء المسؤول عن تحويل الطاقة الحركية إلى طاقة كهربائية.",
+        options: [
+          { text: "المولّد الكهربائي المتصل بالجزء (ج)", correct: true },
+          { text: "أ", correct: false },
+          { text: "ب", correct: false },
+          { text: "ج", correct: false }
+        ]
+      },
+      {
+        id: "q5",
+        typeClass: "q-predict",
+        badge: "🔮 توقّع وافتراض",
+        text: "أتوقّع ما قد يحدث إذا لم يوجد مُكثّف.",
+        options: [
+          { text: "لن يُعاد تكثيف البخار إلى ماء وتستهلك المحطة كميات هائلة من الماء", correct: true },
+          { text: "تزداد كفاءة المحطة تلقائياً", correct: false },
+          { text: "يتوقف احتراق الفحم فوراً", correct: false },
+          { text: "تختفي الغازات المنبعثة من المدخنة", correct: false }
+        ]
+      },
+      {
+        id: "q6",
+        typeClass: "q-process",
+        badge: "⇄ تحوّلات الطاقة",
+        text: "أَصِف تحوّلات الطاقة الصحيحة في المحطّة.",
+        options: [
+          { text: "كيميائية ← حرارية ← حركية (بخار وتوربين) ← كهربائية", correct: true },
+          { text: "حرارية ← كيميائية ← كهربائية", correct: false },
+          { text: "كهربائية ← حركية ← حرارية", correct: false },
+          { text: "إشعاعية ← نووية ← كيميائية", correct: false }
+        ]
+      },
+      {
+        id: "q7",
+        typeClass: "q-predict",
+        badge: "🌿 أثر بيئي وتوقّع",
+        text: "أتوقّع أثر محطّة الطاقة الحرارية في الهواء الجوّي.",
+        options: [
+          { text: "انبعاث ملوثات وغازات دفيئة مثل أكاسيد الكربون والنيتروجين والكبريت", correct: true },
+          { text: "زيادة نسبة الأكسجين النقي", correct: false },
+          { text: "إزالة الغبار العالق في طبقات الجو", correct: false },
+          { text: "خفض درجات الحرارة العالمية", correct: false }
+        ]
+      }
+    ];
+
+    const nameInputs = [
+      document.getElementById("name1"),
+      document.getElementById("name2"),
+      document.getElementById("name3"),
+      document.getElementById("name4")
+    ];
+    const governorateSelect = document.getElementById("governorate");
+    const passwordInput = document.getElementById("examPassword");
+    const fullNamePreview = document.getElementById("fullNamePreview");
+    const authError = document.getElementById("authError");
+    const authScreen = document.getElementById("authScreen");
+    const examScreen = document.getElementById("examScreen");
+    const displayStudentName = document.getElementById("displayStudentName");
+    const displayGovernorate = document.getElementById("displayGovernorate");
+    const quizForm = document.getElementById("quizForm");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerBox = document.getElementById("timerBox");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const resultCard = document.getElementById("resultCard");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const summaryText = document.getElementById("summaryText");
+    const syncStatus = document.getElementById("syncStatus");
+
+    let activeQuestions = [];
+    let remainingSeconds = TIMER_CONFIG.durationSeconds;
+    let timerInterval = null;
+    let quizStarted = false;
+    let quizSubmitted = false;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizePass(val) { return val.replace(/\s+/g, " ").trim(); }
+    function cleanPart(val) { return val.replace(/[^ء-يa-zA-Z\s]/g, "").trim().split(/\s+/)[0] || ""; }
+
+    function validateInputs(showErrors = false) {
+      const parts = nameInputs.map((inp) => cleanPart(inp.value));
+      let namesValid = true;
+      const errors = [];
+
+      nameInputs.forEach((inp, i) => {
+        const part = parts[i];
+        const ok = part.length >= 2 && /^[ء-يa-zA-Z]+$/.test(part);
+        if (!ok) namesValid = false;
+        inp.classList.toggle("invalid", showErrors && !ok);
+      });
+
+      const fullName = parts.filter(Boolean).join(" ");
+      fullNamePreview.textContent = `الاسم الرباعي الكامل: ${fullName || "—"}`;
+
+      if (!namesValid) errors.push("يرجى إدخال الاسم الرباعي كاملاً (4 مقاطع صحيحة دون أرقام أو رموز).");
+
+      const gov = governorateSelect.value.trim();
+      const govValid = Boolean(gov);
+      governorateSelect.classList.toggle("invalid", showErrors && !govValid);
+      if (!govValid) errors.push("يرجى اختيار المحافظة.");
+
+      const passValid = normalizePass(passwordInput.value) === EXAM_PASSWORD;
+      passwordInput.classList.toggle("invalid", showErrors && !passValid);
+      if (!passValid) errors.push("كلمة المرور غير صحيحة.");
+
+      if (showErrors) {
+        authError.textContent = errors.join(" — ");
+        authError.classList.toggle("show", errors.length > 0);
+      } else {
+        authError.classList.remove("show");
+      }
+
+      return { valid: namesValid && govValid && passValid, fullName: parts.join(" ").trim(), governorate: gov };
+    }
+
+    nameInputs.forEach((inp) => inp.addEventListener("input", () => validateInputs(false)));
+    passwordInput.addEventListener("input", () => validateInputs(false));
+
+    function buildShuffledQuiz() {
+      activeQuestions = shuffleArray(BASE_QUESTIONS).map((q, qIdx) => ({
+        ...q,
+        displayNumber: qIdx + 1,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+
+      quizForm.innerHTML = activeQuestions.map((q) => `
+        <div class="question-card ${q.typeClass}">
+          <div class="q-header-row">
+            <span class="q-badge">${q.badge}</span>
+          </div>
+          <div class="question-title">${q.displayNumber}. ${q.text}</div>
+          <div class="options-grid">
+            ${q.shuffledOptions.map((opt, oIdx) => `
+              <label class="option-label">
+                <input type="radio" name="${q.id}" value="${oIdx}" onchange="updateProgress()" />
+                <span>${opt.text}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      activeQuestions.forEach((q) => {
+        if (document.querySelector(`input[name="${q.id}"]:checked`)) answered++;
+      });
+      progressText.textContent = `${answered} / ${activeQuestions.length}`;
+      progressFill.style.width = `${activeQuestions.length ? (answered / activeQuestions.length) * 100 : 0}%`;
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startQuiz() {
+      const check = validateInputs(true);
+      if (!check.valid || quizStarted || quizSubmitted) return;
+
+      quizStarted = true;
+      displayStudentName.textContent = `الطالب: ${check.fullName}`;
+      displayGovernorate.textContent = `المحافظة: ${check.governorate}`;
+      authScreen.classList.remove("active");
+      examScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        timerDisplay.textContent = formatDuration(Math.max(0, remainingSeconds));
+        if (remainingSeconds <= TIMER_CONFIG.warnAtSeconds) timerBox.classList.add("warning");
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    async function submitResultSilently({ studentName, governorate, scoreValue, elapsedFormatted }) {
+      if (!GFORM_CONFIG.enabled) return;
+      const params = new URLSearchParams();
+      params.append(GFORM_CONFIG.fields.studentName, studentName);
+      params.append(GFORM_CONFIG.fields.governorate, governorate);
+      params.append(GFORM_CONFIG.fields.score, String(scoreValue));
+      params.append(GFORM_CONFIG.fields.timeSpent, elapsedFormatted);
+
+      try {
+        await fetch(GFORM_CONFIG.formResponseUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: params.toString()
+        });
+        syncStatus.textContent = "تم إرسال النتيجة في الخلفية إلى نموذج جوجل.";
+      } catch (e) {
+        syncStatus.textContent = "تعذر تأكيد الإرسال التلقائي.";
+      }
+    }
+
+    async function submitQuiz(isAuto = false) {
+      if (quizSubmitted) return;
+      quizSubmitted = true;
+      clearInterval(timerInterval);
+
+      const studentName = nameInputs.map((i) => cleanPart(i.value)).filter(Boolean).join(" ") || "طالب غير مسمى";
+      const governorate = governorateSelect.value || "إربد";
+
+      let score = 0;
+      activeQuestions.forEach((q) => {
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        if (selected) {
+          const chosen = q.shuffledOptions[Number(selected.value)];
+          if (chosen && chosen.correct) score++;
+        }
+        document.querySelectorAll(`input[name="${q.id}"]`).forEach((r) => (r.disabled = true));
+      });
+
+      document.getElementById("submitBtn").disabled = true;
+
+      const elapsedSeconds = Math.max(0, TIMER_CONFIG.durationSeconds - remainingSeconds);
+      const elapsedFormatted = formatDuration(elapsedSeconds);
+      const percent = Math.round((score / activeQuestions.length) * 100);
+
+      scoreDisplay.textContent = `${score} / ${activeQuestions.length} (${percent}%)`;
+      summaryText.textContent = `${isAuto ? "انتهى الوقت وتم التسليم تلقائياً — " : ""}الاسم الرباعي: ${studentName} | المحافظة: ${governorate} | الزمن المستغرق: ${elapsedFormatted}`;
+      resultCard.classList.add("show");
+
+      await submitResultSilently({ studentName, governorate, scoreValue: score, elapsedFormatted });
+    }
+
+    function resetQuiz() {
+      clearInterval(timerInterval);
+      remainingSeconds = TIMER_CONFIG.durationSeconds;
+      timerDisplay.textContent = formatDuration(remainingSeconds);
+      timerBox.classList.remove("warning");
+      quizStarted = false;
+      quizSubmitted = false;
+
+      examScreen.classList.remove("active");
+      authScreen.classList.add("active");
+      document.getElementById("startBtn").disabled = false;
+      document.getElementById("submitBtn").disabled = false;
+
+      nameInputs.forEach((inp) => { inp.readOnly = false; inp.value = ""; inp.classList.remove("invalid"); });
+      governorateSelect.disabled = false;
+      governorateSelect.value = "إربد";
+      governorateSelect.classList.remove("invalid");
+      passwordInput.readOnly = false;
+      passwordInput.value = "";
+      passwordInput.classList.remove("invalid");
+      authError.classList.remove("show");
+      validateInputs(false);
+      resultCard.classList.remove("show");
+      buildShuffledQuiz();
+    }
+
+    document.getElementById("startBtn").addEventListener("click", startQuiz);
+    document.getElementById("submitBtn").addEventListener("click", () => submitQuiz(false));
+    document.getElementById("resetBtn").addEventListener("click", resetQuiz);
+
+    buildShuffledQuiz();
+  </script>
+</body>
+</html>
